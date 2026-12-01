@@ -217,3 +217,123 @@
     color: #0b3a57;
     background: #9fd8fb;
 }
+
+/* Pestaña "Alertas" en Amigos */
+.vc-wordalerts-tablabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vc-wordalerts-tabbadge {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    color: #fff;
+    background: var(--status-danger, #f23f43);
+}
+
+.vc-wordalerts-page {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 16px 30px 24px;
+    overflow-y: auto;
+}
+
+.vc-wordalerts-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--header-primary, var(--text-strong));
+}
+
+.vc-wordalerts-sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.vc-wordalerts-chip-text {
+    cursor: pointer;
+}
+
+.vc-wordalerts-chip-text:hover {
+    text-decoration: underline;
+}
+
+.vc-wordalerts-views {
+    display: flex;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-subtle, var(--background-modifier-accent));
+}
+
+.vc-wordalerts-views button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: transparent;
+}
+
+.vc-wordalerts-views button:hover {
+    color: var(--text-default, var(--text-normal));
+    background: var(--background-modifier-hover);
+}
+
+.vc-wordalerts-views .vc-wordalerts-view-on {
+    color: #0b3a57;
+    background: #9fd8fb;
+}
+
+.vc-wordalerts-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.vc-wordalerts-status {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-default, var(--text-normal));
+    background: color-mix(in srgb, #7cc8f8 18%, transparent);
+}
+
+.vc-wordalerts-link {
+    margin-left: 8px;
+    padding: 0;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    color: #5bb4ee;
+    background: none;
+    text-decoration: underline;
+}
+
+.vc-wordalerts-clear {
+    align-self: center;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: var(--background-modifier-hover);
+}

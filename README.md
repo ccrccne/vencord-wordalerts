@@ -1,33 +1,45 @@
 # WordAlerts
 
-Te avisa cuando alguien escribe las palabras que elijas, en cualquier servidor o mensaje directo. Funciona aunque el canal o el servidor estén silenciados y aunque la persona esté bloqueada o ignorada.
+Te avisa cuando alguien escribe las palabras o frases que elijas, en cualquier servidor o mensaje directo, y te deja buscar quién las escribió antes. Funciona aunque el canal o el servidor estén silenciados y aunque la persona esté bloqueada o ignorada.
+
+Todo está en una pestaña **Alertas** dentro de **Amigos**, junto a *En línea*, *Todos* y *Añadir amigo*.
 
 Plugin para **Vencord**.
 
 ## Índice
 1. [Cómo se usa](#cómo-se-usa)
-2. [Cómo busca las palabras](#cómo-busca-las-palabras)
-3. [Ajustes](#ajustes)
-4. [Limitaciones](#limitaciones)
-5. [Requisitos](#requisitos)
-6. [Instalación paso a paso](#instalación-paso-a-paso)
-7. [Activar el plugin](#activar-el-plugin)
-8. [Actualizar](#actualizar)
-9. [Desinstalar](#desinstalar)
-10. [Problemas frecuentes](#problemas-frecuentes)
-11. [Estructura del repositorio](#estructura-del-repositorio)
-12. [Aviso](#aviso)
+2. [Buscar en mensajes anteriores](#buscar-en-mensajes-anteriores)
+3. [Cómo busca las palabras](#cómo-busca-las-palabras)
+4. [Ajustes](#ajustes)
+5. [Limitaciones](#limitaciones)
+6. [Requisitos](#requisitos)
+7. [Instalación paso a paso](#instalación-paso-a-paso)
+8. [Activar el plugin](#activar-el-plugin)
+9. [Actualizar](#actualizar)
+10. [Desinstalar](#desinstalar)
+11. [Problemas frecuentes](#problemas-frecuentes)
+12. [Estructura del repositorio](#estructura-del-repositorio)
+13. [Aviso](#aviso)
 
 ## Cómo se usa
-1. Haz clic en la **campana** que aparece encima de tu lista de servidores.
-2. Arriba escribe una palabra y pulsa **Enter** o **Añadir**. Para quitarla, pulsa la **×** de la palabra.
+1. Ve a **Amigos** y abre la pestaña **Alertas**. También puedes hacer clic en la **campana** que aparece encima de tu lista de servidores, que te lleva ahí.
+2. Escribe una palabra o frase y pulsa **Enter** o **Vigilar**. Para quitarla, pulsa la **×** de la palabra.
 3. Cuando alguien la escriba, te sale un aviso con quién fue, dónde y el mensaje. Al hacer clic en el aviso vas directo a ese mensaje.
 
-Cada aviso también se guarda en la ventana de la campana, con la palabra resaltada. El número rojo de la campana indica cuántos avisos nuevos tienes. Al hacer clic en uno de la lista vas a ese mensaje.
+Cada aviso también se guarda en la sección **Avisos** de la pestaña, con la palabra resaltada. El número rojo en la pestaña y en la campana indica cuántos avisos nuevos tienes. Al hacer clic en uno vas a ese mensaje.
 
 Los mensajes de personas bloqueadas llevan la etiqueta **bloqueado**, y los que alguien editó para añadir la palabra llevan **editado**.
 
+## Buscar en mensajes anteriores
+En la pestaña **Alertas**, entra en **Buscar en mensajes anteriores**, escribe una palabra o frase y pulsa **Buscar**. También puedes pulsar directamente una de tus palabras vigiladas.
+
+Busca en todos tus servidores y, si dejas marcada la casilla, también en tus mensajes directos y grupos. Va sitio por sitio y muestra por cuál va. Los resultados aparecen mientras busca, del más nuevo al más viejo, con quién lo escribió, dónde y cuándo. Al hacer clic en uno vas a ese mensaje.
+
+Salen también los mensajes de las personas que tienes bloqueadas, con la etiqueta **bloqueado**. Puedes cambiar de pestaña mientras busca y la búsqueda sigue. Con **Parar** la detienes.
+
 ## Cómo busca las palabras
+Esto vale para los avisos nuevos:
+
 | Palabra | Avisa con | No avisa con |
 |---|---|---|
 | `sorteo` | SORTEO, sortéo, 𝓼𝓸𝓻𝓽𝓮𝓸, sorteos | – |
@@ -50,7 +62,9 @@ En Ajustes → Vencord → Plugins → **WordAlerts** (el engranaje):
 | Mostrar un aviso en pantalla | Si lo desactivas, solo se guardan en la lista | activado |
 
 ## Limitaciones
-- **Solo mensajes nuevos.** No busca en mensajes que se escribieron antes de que añadieras la palabra.
+- **Los avisos son solo para mensajes nuevos.** Para los anteriores usa **Buscar en mensajes anteriores**.
+- **La búsqueda de mensajes anteriores usa el buscador de Discord.** Por eso busca como Discord: no siempre ignora las tildes ni las letras decoradas, y trae como mucho los 25 mensajes más recientes de cada servidor o MD. Si hay más, te dice cuántos quedaron sin cargar.
+- **La búsqueda en MD tarda más.** Discord solo deja buscar en un MD cada vez, así que si tienes muchos tarda un rato. Desmarca la casilla para buscar solo en servidores.
 - **Solo donde puedes leer.** Si no tienes acceso a un canal, Discord no te envía sus mensajes.
 - **Con Discord abierto.** Mientras Discord está cerrado no llegan mensajes, así que tampoco avisos.
 - **La lista guarda los últimos 300 avisos.**
@@ -103,7 +117,8 @@ Vencord/
         └── wordAlerts/
             ├── index.tsx
             ├── styles.css
-            └── match.ts
+            ├── match.ts
+            └── search.ts
 ```
 
 ### 5. Instalar dependencias y compilar
@@ -127,7 +142,7 @@ Es interactivo: te muestra tus instalaciones de Discord y eliges la que quieras 
 3. Escribe `WordAlerts` en el buscador.
 4. Activa el interruptor.
 
-La campana aparece encima de tu lista de servidores.
+En **Amigos** aparece la pestaña **Alertas**, y encima de tu lista de servidores la campana.
 
 ## Actualizar
 Dentro de la carpeta `Vencord`:
@@ -148,7 +163,7 @@ Para actualizar solo este plugin, vuelve a copiar la carpeta `wordAlerts` a `src
 
 ## Problemas frecuentes
 - **`node`, `git` o `pnpm` no se reconoce:** cierra y abre la terminal tras instalarlos. Si sigue igual, reinicia el equipo.
-- **No aparece la campana:** comprueba que la carpeta está en `src/userplugins/wordAlerts/`, que ejecutaste `pnpm build` después de copiarla, que volviste a ejecutar `pnpm inject` y que el plugin está activado.
+- **No aparece la pestaña Alertas o la campana:** comprueba que la carpeta está en `src/userplugins/wordAlerts/`, que ejecutaste `pnpm build` después de copiarla, que volviste a ejecutar `pnpm inject` y que el plugin está activado.
 - **No me sale el aviso en pantalla:** revisa que **Mostrar un aviso en pantalla** esté activado. Si Discord está minimizado, Windows tiene que permitir las notificaciones de Discord. También puedes elegir el tipo de aviso en Ajustes → Vencord → Notificaciones.
 - **Error de compilación en `pnpm build`:** Vencord cambia con frecuencia. Si una actualización rompe el plugin, abre un *issue* con el mensaje de error.
 
@@ -156,9 +171,10 @@ Para actualizar solo este plugin, vuelve a copiar la carpeta `wordAlerts` a `src
 ```
 vencord-wordalerts/
 ├── wordAlerts/
-│   ├── index.tsx    # plugin para Vencord (avisos, campana y ventana)
-│   ├── styles.css   # estilos de la campana y la ventana
-│   └── match.ts     # busca las palabras dentro de los mensajes
+│   ├── index.tsx    # plugin para Vencord (avisos, campana y pestaña Alertas)
+│   ├── styles.css   # estilos de la campana y la pestaña
+│   ├── match.ts     # busca las palabras dentro de los mensajes
+│   └── search.ts    # busca mensajes anteriores con el buscador de Discord
 └── README.md
 ```
 
