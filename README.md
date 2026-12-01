@@ -22,11 +22,11 @@ Plugin para **Vencord**.
 13. [Aviso](#aviso)
 
 ## Cómo se usa
-1. Ve a **Amigos** y abre la pestaña **Alertas**. También puedes hacer clic en la **campana** que aparece encima de tu lista de servidores, que te lleva ahí.
+1. Ve a **Amigos** y abre la pestaña **Alertas**.
 2. Escribe una palabra o frase y pulsa **Enter** o **Vigilar**. Para quitarla, pulsa la **×** de la palabra.
 3. Cuando alguien la escriba, te sale un aviso con quién fue, dónde y el mensaje. Al hacer clic en el aviso vas directo a ese mensaje.
 
-Cada aviso también se guarda en la sección **Avisos** de la pestaña, con la palabra resaltada. El número rojo en la pestaña y en la campana indica cuántos avisos nuevos tienes. Al hacer clic en uno vas a ese mensaje.
+Cada aviso también se guarda en la sección **Avisos** de la pestaña, con la palabra resaltada. El número rojo en la pestaña indica cuántos avisos nuevos tienes. Al hacer clic en uno vas a ese mensaje.
 
 Los mensajes de personas bloqueadas llevan la etiqueta **bloqueado**, y los que alguien editó para añadir la palabra llevan **editado**.
 
@@ -56,7 +56,7 @@ En Ajustes → Vencord → Plugins → **WordAlerts** (el engranaje):
 
 | Ajuste | Qué hace | Por defecto |
 |---|---|---|
-| Palabras | Las mismas que en la ventana de la campana, separadas por comas | vacío |
+| Palabras | Las mismas que en la pestaña Alertas, separadas por comas | vacío |
 | Solo palabras completas | Si lo desactivas, "sol" también avisa con "soldado" | activado |
 | Avisar también de mensajes de bots | Útil para sorteos o avisos de bots | activado |
 | Mostrar un aviso en pantalla | Si lo desactivas, solo se guardan en la lista | activado |
@@ -142,7 +142,7 @@ Es interactivo: te muestra tus instalaciones de Discord y eliges la que quieras 
 3. Escribe `WordAlerts` en el buscador.
 4. Activa el interruptor.
 
-En **Amigos** aparece la pestaña **Alertas**, y encima de tu lista de servidores la campana.
+En **Amigos** aparece la pestaña **Alertas**.
 
 ## Actualizar
 Dentro de la carpeta `Vencord`:
@@ -163,7 +163,7 @@ Para actualizar solo este plugin, vuelve a copiar la carpeta `wordAlerts` a `src
 
 ## Problemas frecuentes
 - **`node`, `git` o `pnpm` no se reconoce:** cierra y abre la terminal tras instalarlos. Si sigue igual, reinicia el equipo.
-- **No aparece la pestaña Alertas o la campana:** comprueba que la carpeta está en `src/userplugins/wordAlerts/`, que ejecutaste `pnpm build` después de copiarla, que volviste a ejecutar `pnpm inject` y que el plugin está activado.
+- **No aparece la pestaña Alertas:** comprueba que la carpeta está en `src/userplugins/wordAlerts/`, que ejecutaste `pnpm build` después de copiarla, que volviste a ejecutar `pnpm inject` y que el plugin está activado.
 - **No me sale el aviso en pantalla:** revisa que **Mostrar un aviso en pantalla** esté activado. Si Discord está minimizado, Windows tiene que permitir las notificaciones de Discord. También puedes elegir el tipo de aviso en Ajustes → Vencord → Notificaciones.
 - **Error de compilación en `pnpm build`:** Vencord cambia con frecuencia. Si una actualización rompe el plugin, abre un *issue* con el mensaje de error.
 
@@ -171,8 +171,8 @@ Para actualizar solo este plugin, vuelve a copiar la carpeta `wordAlerts` a `src
 ```
 vencord-wordalerts/
 ├── wordAlerts/
-│   ├── index.tsx    # plugin para Vencord (avisos, campana y pestaña Alertas)
-│   ├── styles.css   # estilos de la campana y la pestaña
+│   ├── index.tsx    # plugin para Vencord (avisos y pestaña Alertas)
+│   ├── styles.css   # estilos de la pestaña
 │   ├── match.ts     # busca las palabras dentro de los mensajes
 │   └── search.ts    # busca mensajes anteriores con el buscador de Discord
 └── README.md

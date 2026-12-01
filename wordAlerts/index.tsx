@@ -2,13 +2,12 @@ import "./styles.css";
 
 import * as DataStore from "@api/DataStore";
 import { showNotification } from "@api/Notifications";
-import { addServerListElement, removeServerListElement, ServerListRenderPosition } from "@api/ServerList";
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
 import definePlugin, { OptionType } from "@utils/types";
 import {
-    ChannelStore, FluxDispatcher, GuildStore, NavigationRouter, RelationshipStore, SelectedChannelStore,
-    Tooltip, useEffect, useReducer, useRef, useState, UserStore
+    ChannelStore, GuildStore, NavigationRouter, RelationshipStore, SelectedChannelStore,
+    useEffect, useReducer, useRef, useState, UserStore
 } from "@webpack/common";
 
 import { findWords, Hit, parseWords } from "./match";
@@ -363,34 +362,10 @@ function TabLabel() {
     );
 }
 
-function openTab() {
-    NavigationRouter.transitionTo("/channels/@me");
-    FluxDispatcher.dispatch({ type: "FRIENDS_SET_SECTION", section: TAB_ID });
-}
-
-function AlertsButton() {
-    useAlerts();
-    return (
-        <Tooltip text="Alertas de palabras" position="right">
-            {props => (
-                <div className="vc-wordalerts-btn-wrap">
-                    <div {...props} className="vc-wordalerts-bell" onClick={openTab} role="button" aria-label="Alertas de palabras">
-                        <svg viewBox="0 0 24 24" width="22" height="22">
-                            <path fill="currentColor" d="M12 2a6 6 0 0 0-6 6v3.6l-1.7 3A1 1 0 0 0 5.2 16h13.6a1 1 0 0 0 .9-1.4L18 11.6V8a6 6 0 0 0-6-6Zm-2.8 16a3 3 0 0 0 5.6 0H9.2Z" />
-                        </svg>
-                        {unseen > 0 && <span className="vc-wordalerts-badge">{unseen > 99 ? "99+" : unseen}</span>}
-                    </div>
-                </div>
-            )}
-        </Tooltip>
-    );
-}
-
 export default definePlugin({
     name: "WordAlerts",
     description: "Te avisa cuando alguien escribe las palabras que elijas y te deja buscar quién las escribió antes, aunque esté bloqueado o el canal silenciado. Pestaña «Alertas» en Amigos.",
     authors: [{ name: "cancercocaine", id: 1425095870399123662n }],
-    dependencies: ["ServerListAPI"],
     settings,
 
     patches: [
@@ -412,7 +387,6 @@ export default definePlugin({
 
     renderTab: () => <ErrorBoundary><AlertsTab /></ErrorBoundary>,
     renderTabLabel: () => <ErrorBoundary noop><TabLabel /></ErrorBoundary>,
-    renderButton: ErrorBoundary.wrap(AlertsButton, { noop: true }),
 
     flux: {
         MESSAGE_CREATE({ message, guildId, optimistic }: any) {
@@ -429,12 +403,10 @@ export default definePlugin({
         alerts = saved?.alerts ?? [];
         unseen = saved?.unseen ?? 0;
         alerts.forEach(a => alerted.add(a.id));
-        addServerListElement(ServerListRenderPosition.Above, this.renderButton);
         emit();
     },
 
     stop() {
-        removeServerListElement(ServerListRenderPosition.Above, this.renderButton);
         if (lastSearch) lastSearch.signal.cancelled = true;
         clearTimeout(saveTimer);
         DataStore.set(STORE_KEY, { alerts, unseen });
