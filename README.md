@@ -1,0 +1,168 @@
+# WordAlerts
+
+Te avisa cuando alguien escribe las palabras que elijas, en cualquier servidor o mensaje directo. Funciona aunque el canal o el servidor estén silenciados y aunque la persona esté bloqueada o ignorada.
+
+Plugin para **Vencord**.
+
+## Índice
+1. [Cómo se usa](#cómo-se-usa)
+2. [Cómo busca las palabras](#cómo-busca-las-palabras)
+3. [Ajustes](#ajustes)
+4. [Limitaciones](#limitaciones)
+5. [Requisitos](#requisitos)
+6. [Instalación paso a paso](#instalación-paso-a-paso)
+7. [Activar el plugin](#activar-el-plugin)
+8. [Actualizar](#actualizar)
+9. [Desinstalar](#desinstalar)
+10. [Problemas frecuentes](#problemas-frecuentes)
+11. [Estructura del repositorio](#estructura-del-repositorio)
+12. [Aviso](#aviso)
+
+## Cómo se usa
+1. Haz clic en la **campana** que aparece encima de tu lista de servidores.
+2. Arriba escribe una palabra y pulsa **Enter** o **Añadir**. Para quitarla, pulsa la **×** de la palabra.
+3. Cuando alguien la escriba, te sale un aviso con quién fue, dónde y el mensaje. Al hacer clic en el aviso vas directo a ese mensaje.
+
+Cada aviso también se guarda en la ventana de la campana, con la palabra resaltada. El número rojo de la campana indica cuántos avisos nuevos tienes. Al hacer clic en uno de la lista vas a ese mensaje.
+
+Los mensajes de personas bloqueadas llevan la etiqueta **bloqueado**, y los que alguien editó para añadir la palabra llevan **editado**.
+
+## Cómo busca las palabras
+| Palabra | Avisa con | No avisa con |
+|---|---|---|
+| `sorteo` | SORTEO, sortéo, 𝓼𝓸𝓻𝓽𝓮𝓸, sorteos | – |
+| `sol` | sol, Sol, soles | soldado |
+| `commission` | Commission, commissions | – |
+
+- No importan las mayúsculas, las tildes ni las letras decoradas.
+- Por defecto busca palabras completas, aunque también avisa con el plural.
+- No te avisa de tus propios mensajes.
+- Si estás mirando ese canal en ese momento, no te sale el aviso, pero sí se guarda en la lista.
+
+## Ajustes
+En Ajustes → Vencord → Plugins → **WordAlerts** (el engranaje):
+
+| Ajuste | Qué hace | Por defecto |
+|---|---|---|
+| Palabras | Las mismas que en la ventana de la campana, separadas por comas | vacío |
+| Solo palabras completas | Si lo desactivas, "sol" también avisa con "soldado" | activado |
+| Avisar también de mensajes de bots | Útil para sorteos o avisos de bots | activado |
+| Mostrar un aviso en pantalla | Si lo desactivas, solo se guardan en la lista | activado |
+
+## Limitaciones
+- **Solo mensajes nuevos.** No busca en mensajes que se escribieron antes de que añadieras la palabra.
+- **Solo donde puedes leer.** Si no tienes acceso a un canal, Discord no te envía sus mensajes.
+- **Con Discord abierto.** Mientras Discord está cerrado no llegan mensajes, así que tampoco avisos.
+- **La lista guarda los últimos 300 avisos.**
+- **Solo la aplicación de escritorio.** Vencord no funciona en la app del móvil.
+
+## Requisitos
+- Windows, macOS o Linux con la aplicación de escritorio de Discord instalada.
+- [Node.js LTS](https://nodejs.org) (versión 20 o superior).
+- [Git](https://git-scm.com).
+- pnpm (se instala con un comando, ver más abajo).
+- Conexión a internet para descargar las dependencias (unos 200 MB).
+
+## Instalación paso a paso
+Los plugins propios no están en el instalador oficial de Vencord. Van compilados dentro de Vencord, así que hay que descargar su código fuente, añadir este plugin y volver a compilar. Los ajustes y los plugins que ya tengas no se pierden.
+
+Si ya instalaste otro plugin propio (por ejemplo [LastSeen](https://github.com/ccrccne/vencord-lastseen), [VoiceLog](https://github.com/ccrccne/vencord-voicelog), [ImageToGif](https://github.com/ccrccne/vencord-imagetogif), [PeopleSearch](https://github.com/ccrccne/vencord-peoplesearch) o [NameHistory](https://github.com/ccrccne/vencord-namehistory)), ya tienes Vencord descargado: salta al paso 4.
+
+Los comandos son para Windows (PowerShell). En macOS y Linux son los mismos, salvo la instalación de Node y Git.
+
+### 1. Instalar Node.js y Git
+En Windows, con winget:
+```bash
+winget install OpenJS.NodeJS.LTS Git.Git
+```
+Cierra la terminal y ábrela de nuevo para que reconozca los programas. Comprueba que funcionan:
+```bash
+node -v
+git --version
+```
+
+### 2. Instalar pnpm
+```bash
+npm i -g pnpm
+```
+
+### 3. Descargar Vencord
+```bash
+git clone https://github.com/Vendicated/Vencord.git
+cd Vencord
+```
+
+### 4. Descargar este plugin y copiarlo
+Descarga este repositorio (botón verde **Code → Download ZIP**, o con `git clone https://github.com/ccrccne/vencord-wordalerts.git`).
+
+Copia la carpeta `wordAlerts` dentro de `Vencord/src/userplugins/`. Si la carpeta `userplugins` no existe, créala. Debe quedar así:
+```
+Vencord/
+└── src/
+    └── userplugins/
+        └── wordAlerts/
+            ├── index.tsx
+            ├── styles.css
+            └── match.ts
+```
+
+### 5. Instalar dependencias y compilar
+Dentro de la carpeta `Vencord`:
+```bash
+pnpm install
+pnpm build
+```
+`pnpm install` tarda unos minutos la primera vez. Si aparecen avisos amarillos (`WARN`) sobre la versión de pnpm o la velocidad de descarga, no son errores.
+
+### 6. Inyectar en Discord
+Cierra Discord por completo, incluido el icono de la bandeja del sistema, y ejecuta:
+```bash
+pnpm inject
+```
+Es interactivo: te muestra tus instalaciones de Discord y eliges la que quieras con las flechas y Enter. Cuando termine, abre Discord.
+
+## Activar el plugin
+1. En Discord, abre **Ajustes de usuario**.
+2. En la sección **Vencord Settings**, entra en **Plugins**.
+3. Escribe `WordAlerts` en el buscador.
+4. Activa el interruptor.
+
+La campana aparece encima de tu lista de servidores.
+
+## Actualizar
+Dentro de la carpeta `Vencord`:
+```bash
+git pull
+pnpm install
+pnpm build
+pnpm inject
+```
+Para actualizar solo este plugin, vuelve a copiar la carpeta `wordAlerts` a `src/userplugins/` antes de compilar. Como el plugin va compilado dentro de Vencord, hay que repetir la compilación cada vez que Vencord se actualice. Tus palabras y tus avisos no se pierden al actualizar.
+
+## Desinstalar
+- **Solo el plugin:** desactívalo en Ajustes → Vencord → Plugins. Si quieres borrarlo del todo, elimina `src/userplugins/wordAlerts`, compila (`pnpm build`) e inyecta de nuevo.
+- **Todo Vencord:** con Discord cerrado, ejecuta en la carpeta de Vencord:
+  ```bash
+  pnpm uninject
+  ```
+
+## Problemas frecuentes
+- **`node`, `git` o `pnpm` no se reconoce:** cierra y abre la terminal tras instalarlos. Si sigue igual, reinicia el equipo.
+- **No aparece la campana:** comprueba que la carpeta está en `src/userplugins/wordAlerts/`, que ejecutaste `pnpm build` después de copiarla, que volviste a ejecutar `pnpm inject` y que el plugin está activado.
+- **No me sale el aviso en pantalla:** revisa que **Mostrar un aviso en pantalla** esté activado. Si Discord está minimizado, Windows tiene que permitir las notificaciones de Discord. También puedes elegir el tipo de aviso en Ajustes → Vencord → Notificaciones.
+- **Error de compilación en `pnpm build`:** Vencord cambia con frecuencia. Si una actualización rompe el plugin, abre un *issue* con el mensaje de error.
+
+## Estructura del repositorio
+```
+vencord-wordalerts/
+├── wordAlerts/
+│   ├── index.tsx    # plugin para Vencord (avisos, campana y ventana)
+│   ├── styles.css   # estilos de la campana y la ventana
+│   └── match.ts     # busca las palabras dentro de los mensajes
+└── README.md
+```
+
+## Aviso
+Los mods de cliente como Vencord van contra los Términos de Servicio de Discord. En la práctica rara vez se sanciona su uso, pero el riesgo existe. Este plugin solo lee los mensajes que tu Discord ya recibe, los guarda en tu PC y no automatiza ninguna acción. Úsalo bajo tu propia responsabilidad.
+
+Autor: **cancercocaine** (Discord) · [ccrccne](https://github.com/ccrccne) (GitHub)
