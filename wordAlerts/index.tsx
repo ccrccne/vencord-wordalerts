@@ -378,7 +378,7 @@ export default definePlugin({
                     replace: `$&,{id:"${TAB_ID}",show:!0,content:$self.renderTabLabel(),ariaLabel:"Alertas",announceName:"Alertas",className:$1}`
                 },
                 {
-                    match: /(?<=\i=)(\i)===\i\.\i\.ADD_FRIEND\?(?=\(0,\i\.jsx\)\(\i,\{\}\):\(0,\i\.jsx\)\(\i,\{titleId:)/,
+                    match: /(\i)===\i\.\i\.ADD_FRIEND\?(?=\(0,\i\.jsx\)\(\i,\{\}\):\(0,\i\.jsx\)\(\i,\{titleId:)/,
                     replace: `$1==="${TAB_ID}"?$self.renderTab():$&`
                 }
             ]
