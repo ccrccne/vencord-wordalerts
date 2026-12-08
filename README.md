@@ -6,6 +6,10 @@ Todo está en una pestaña **Alertas** dentro de **Amigos**, junto a *En línea*
 
 Plugin para **Vencord**.
 
+![Llega un mensaje con una palabra vigilada y sale el aviso, luego se busca quién la escribió antes](images/wordalerts.gif)
+
+<sub>Demostración con nombres y fotos inventados.</sub>
+
 ## Índice
 1. [Cómo se usa](#cómo-se-usa)
 2. [Buscar en mensajes anteriores](#buscar-en-mensajes-anteriores)
@@ -22,6 +26,8 @@ Plugin para **Vencord**.
 13. [Aviso](#aviso)
 
 ## Cómo se usa
+![Pestaña Alertas con las palabras vigiladas y los avisos guardados](images/wordalerts.png)
+
 1. Ve a **Amigos** y abre la pestaña **Alertas**.
 2. Escribe una palabra o frase y pulsa **Enter** o **Vigilar**. Para quitarla, pulsa la **×** de la palabra.
 3. Cuando alguien la escriba, te sale un aviso con quién fue, dónde y el mensaje. Al hacer clic en el aviso vas directo a ese mensaje.
@@ -175,6 +181,7 @@ vencord-wordalerts/
 │   ├── styles.css   # estilos de la pestaña
 │   ├── match.ts     # busca las palabras dentro de los mensajes
 │   └── search.ts    # busca mensajes anteriores con el buscador de Discord
+├── images/          # capturas y GIF de demostración
 └── README.md
 ```
 
